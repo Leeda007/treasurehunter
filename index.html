@@ -23,7 +23,8 @@ button:active{transform:translateY(2px)}
 header button{font-size:14px;padding-inline:10px}
 .go{font-weight:800;background:var(--coral);color:#270700;font-size:25px;min-height:62px;width:100%;box-shadow:0 5px 0 #b5321b}
 #who{display:flex;gap:8px}
-#who div{flex:1;border-radius:14px;padding:6px 4px;background:var(--deep2);text-align:center;line-height:1.25}
+#who .crown{position:absolute;top:-15px;left:50%;width:36px;height:30px;margin-left:-18px}
+#who div{position:relative;flex:1;border-radius:14px;padding:6px 4px;background:var(--deep2);text-align:center;line-height:1.25}
 #who .on{background:var(--gold);color:var(--ink)}
 #who svg{width:52px;height:52px;display:block;margin:auto}
 #who b{font-weight:800;font-size:20px}
@@ -38,13 +39,11 @@ header button{font-size:14px;padding-inline:10px}
 #fin .cup{width:clamp(110px,19vh,190px)}
 .rank{display:flex;gap:12px;width:100%}.rank div{flex:1;background:var(--deep2);border-radius:20px;padding:10px 6px;font-size:18px}.rank .win{background:var(--gold);color:var(--ink)}.rank svg{width:84px;height:84px;display:block;margin:2px auto}.rank b{font-size:26px;font-weight:800;display:block}
 #fin .miss{width:100%}.two{display:flex;gap:12px;width:100%}.two button{flex:1}.two .go{flex:1.6}
-.goal{position:absolute;right:2%;bottom:4%;background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;font-size:clamp(16px,2.2vw,24px);font-weight:800}
+.goal{position:absolute;right:2%;bottom:4%;background:#fff;color:var(--ink);border-radius:999px;padding:10px 20px;font-size:clamp(15px,2.1vw,24px);font-weight:700}.goal b{font-weight:800;color:#c22a12}
 #play{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center;text-align:center}
 h2{font-size:25px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.02em}
 p{margin:0}
-.die{width:118px;height:118px;border-radius:28px;background:radial-gradient(circle at 35% 25%,#ffedcb,#f3d3a0);margin:6px auto;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;box-shadow:0 7px 0 #c99a58,inset 0 -5px 8px #d9ac6c80}
-.die i{width:20px;height:20px;border-radius:50%;margin:auto}
-.die i.d{background:#0b6f66;box-shadow:inset 0 3px 3px #06423d}
+.die{display:block;width:140px;height:140px;margin:0 auto}
 .dice{background:none;padding:0;margin:0 auto;width:170px;border-radius:30px}.dice img{display:block;width:100%}
 .dice.spin img{animation:spin .42s linear infinite}
 @keyframes spin{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
@@ -78,11 +77,12 @@ dialog button{background:#dcecef}dialog .two{display:flex;gap:10px;margin-top:16
 .pawn{transition:transform .24s ease-out}
 .num{font-size:25px;font-weight:800;letter-spacing:-.02em;fill:#10303f;text-anchor:middle}
 @media(max-width:860px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;min-height:100%}#map{height:auto;max-height:min(35vh,calc(100vh - 735px));min-height:270px}aside{overflow:visible;padding-inline:max(16px,calc(50vw - 260px))}}
-@media(max-height:700px) and (min-width:861px){#who svg{width:30px;height:30px}.pad button{min-height:44px;font-size:23px}aside{gap:8px;padding-block:8px}.q{font-size:34px;padding:6px}.die{width:96px;height:96px;padding:12px}.dice{width:130px}.hint{padding:6px}.hint svg{max-height:88px}}
+@media(max-height:700px) and (min-width:861px){#who svg{width:30px;height:30px}.pad button{min-height:44px;font-size:23px}aside{gap:8px;padding-block:8px}.q{font-size:34px;padding:6px}.die{width:110px;height:110px}.dice{width:130px}.hint{padding:6px}.hint svg{max-height:88px}}
 @media(orientation:portrait){.scene{flex:0 0 auto;aspect-ratio:16/9;min-height:0}.pick{flex:1;flex-direction:column;justify-content:center;padding-block:24px;gap:18px}.pick button{flex:0 1 auto}.n{min-height:130px}.n svg{width:clamp(56px,13vw,110px);height:clamp(56px,13vw,110px)}.pick .go{flex:0 0 auto;min-height:84px}}
 @media(prefers-reduced-motion:reduce){.dice.spin img,.bob{animation:none}.pawn{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="crown" viewBox="0 0 60 50"><path d="M7 14l13 11L30 7l10 18 13-11-5 28q-18 5-36 0z" fill="#ffd23f" stroke="#a35f00" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 35q18 5 36 0l-1 7q-17 5-34 0z" fill="#f2a51f"/><g stroke="#a35f00" stroke-width="2.5"><circle cx="7" cy="13" r="4.5" fill="#4fd8ff"/><circle cx="30" cy="7" r="5" fill="#ff5b8a"/><circle cx="53" cy="13" r="4.5" fill="#4fd8ff"/></g></symbol>
 <symbol id="c0" viewBox="0 0 100 100"><image href="images/crab.webp" width="100" height="100"/></symbol>
 <symbol id="c1" viewBox="0 0 100 100"><image href="images/turtle.webp" width="100" height="100"/></symbol>
 <symbol id="c2" viewBox="0 0 100 100"><image href="images/octopus.webp" width="100" height="100"/></symbol>
@@ -91,7 +91,7 @@ dialog button{background:#dcecef}dialog .two{display:flex;gap:10px;margin-top:16
 <g class="bob"><g transform="translate(98 268) rotate(-8)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">보</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#c65a00" stroke="#c65a00" stroke-width="3">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t1)" stroke="url(#t1)" stroke-width="3">보</text></g></g><g class="bob"><g transform="translate(262 268) rotate(3)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">물</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#a81b45" stroke="#a81b45" stroke-width="3">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t2)" stroke="url(#t2)" stroke-width="3">물</text></g></g><g class="bob"><g transform="translate(428 268) rotate(8)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">섬</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#04616f" stroke="#04616f" stroke-width="3">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t3)" stroke="url(#t3)" stroke-width="3">섬</text></g></g>
 <path d="M66 34L16 44l22 26-18 30 58-6zM454 34l50 10-22 26 18 30-58-6z" fill="#b8263f"/><path d="M58 24Q260-14 462 24l-8 64Q260 52 66 88z" fill="#ff4f5e" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
 <path id="arc" d="M66 71Q260 34 454 71" fill="none"/><text font-size="46" fill="#fff" stroke="#a51d36" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="3"><textPath href="#arc" startOffset="50%">덧셈 뺄셈</textPath></text>
-<image href="images/star.webp" x="66" y="16" width="62" height="62" transform="rotate(-14 97 47)"/><image href="images/star.webp" x="392" y="16" width="62" height="62" transform="rotate(14 423 47)"/><image href="images/gem-blue.webp" x="-18" y="252" width="66" height="66" transform="rotate(-16 15 285)"/><image href="images/gem-pink.webp" x="478" y="250" width="66" height="66" transform="rotate(16 511 283)"/></svg></h1><p class="goal">모두 30문제를 풀면 끝나요</p></div>
+<image href="images/star.webp" x="66" y="16" width="62" height="62" transform="rotate(-14 97 47)"/><image href="images/star.webp" x="392" y="16" width="62" height="62" transform="rotate(14 423 47)"/><image href="images/gem-blue.webp" x="-18" y="252" width="66" height="66" transform="rotate(-16 15 285)"/><image href="images/gem-pink.webp" x="478" y="250" width="66" height="66" transform="rotate(16 511 283)"/></svg></h1><p class="goal">30문제를 풀고 <b>보석을 가장 많이 모으면 승리!</b></p></div>
 <div class="pick"><button class="n" data-n="2"><b>2명</b><svg aria-hidden="true"><use href="#c0"/></svg><svg aria-hidden="true"><use href="#c1"/></svg></button><button class="n" data-n="3"><b>3명</b><svg aria-hidden="true"><use href="#c0"/></svg><svg aria-hidden="true"><use href="#c1"/></svg><svg aria-hidden="true"><use href="#c2"/></svg></button><button class="go" data-do="start">탐험 시작</button></div></section>
 <section id="fin" aria-live="polite" hidden></section>
 <main>
@@ -168,13 +168,14 @@ function pawns(){
 }
 
 /* 화면 */
-const face=n=>{const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];return `<div class="die" role="img" aria-label="주사위 ${n}">${Array.from({length:9},(_,i)=>`<i class="${on.includes(i)?'d':''}"></i>`).join('')}</div>`};
+const face=n=>`<img class="die" src="images/dice-${n}.webp" alt="주사위 ${n}">`;
+const ready=[1,2,3,4,5,6].map(n=>{const i=new Image();i.src=`images/dice-${n}.webp`;return i});/* 미리 불러와 깜빡임을 막는다 */
 const prize=i=>i===LAST?3:CHEST.includes(i)?2:1;
 function draw(){
   $('snd').textContent=set.snd?'소리 켬':'소리 끔';
   $('new').hidden=S.phase==='setup';
   $('who').hidden=S.phase==='setup';$('who').style.display=S.phase==='setup'?'none':'';
-  if(S.p)$('who').innerHTML=S.p.map((p,i)=>`<div class="${i===S.t&&S.phase!=='end'?'on':''}">${icon(i)}<i>${NAME[i]}</i><b><span class="gem"></span>${p.gem}</b></div>`).join('');
+  if(S.p)$('who').innerHTML=S.p.map((p,i)=>`<div class="${i===S.t&&S.phase!=='end'?'on':''}">${icon(i)}${p.gem&&p.gem===Math.max(...S.p.map(o=>o.gem))?'<svg class="crown" role="img" aria-label="지금 1등"><use href="#crown"/></svg>':''}<i>${NAME[i]}</i><b><span class="gem"></span>${p.gem}</b></div>`).join('');
   if(S.p){const c=(S.c||0)+(S.phase==='done'?1:0),left=TOTAL-c,last=S.phase!=='end'&&left<=S.p.length;$('prog').className=last?'last':'';
     $('prog').firstElementChild.textContent=last?`마지막 바퀴! 남은 문제 ${left}개`:`남은 문제 ${left}개`;$('prog').querySelector('b').style.width=c/TOTAL*100+'%'}
   $('fin').hidden=S.phase!=='end';
@@ -220,7 +221,7 @@ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.targ
 $('snd').onclick=()=>{set.snd=!set.snd;save();draw();beep(660)};
 
 $('new').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();act.home()};
-document.querySelector('.goal').textContent=`모두 ${TOTAL}문제를 풀면 끝나요`;
+document.querySelector('.goal').firstChild.data=`${TOTAL}문제를 풀고 `;
 const hot=window.claude?.hot,boot=d=>{if(d?.S){S=d.S;die=d.die||1;if(S.p)shown=[0,1,2].map(i=>S.p[i]?.at??0)}draw()};
 hot?.snapshot?.(()=>({S,die}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
