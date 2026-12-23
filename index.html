@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>덧셈 뺄셈 보물섬</title>
+<meta name="claude:search" content="초등 1학년용 덧셈 뺄셈 보물섬 탐험 보드게임. 2~3명이 태블릿 한 대로 번갈아 주사위를 굴려 섬의 길을 따라가고, 도착한 칸의 문제를 맞혀 보석을 모은다. 점토 인형 같은 꽃게, 거북이, 문어 말이 바다 위 섬 지도를 움직이고, 시작 화면에는 지도를 든 두 어린이와 보물섬 그림이 있다. 받아올림과 받아내림이 없는 한 자리, 두 자리 수 문제가 골고루 섞여 나온다. 수학 주사위 게임, treasure island math board game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#22b3c2,#0b4a5c);--wave:light-dark(#6fd6dc,#17677b);--shoal:light-dark(#7fe0dc,#1b7685);--sand:light-dark(#ffe09a,#c9a35c);--sand2:light-dark(#f0bd62,#94713a);--grass:light-dark(#58b552,#2f7443);--grass2:light-dark(#3f9845,#235b36);--deep:#0b3448;--deep2:#164b63;--ink:#10303f;--coral:#ff5b3d;--gold:#ffc928}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:#fff;font:600 18px/1.4 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+main{display:grid;grid-template-columns:minmax(0,1fr) 350px;height:100%}
+#map{width:100%;height:100%;display:block}
+aside{background:var(--deep);padding:14px 16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+header{display:flex;align-items:center;gap:6px}
+h1{font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;margin:0;flex:1}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:14px;min-height:46px;cursor:pointer;background:var(--deep2);padding:6px 12px;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+button:active{transform:translateY(2px)}
+header button{font-size:14px;padding-inline:10px}
+.go{font-weight:800;background:var(--coral);color:#270700;font-size:25px;min-height:62px;width:100%;box-shadow:0 5px 0 #b5321b}
+#who{display:flex;gap:8px}
+#who div{flex:1;border-radius:14px;padding:6px 4px;background:var(--deep2);text-align:center;line-height:1.25}
+#who .on{background:var(--gold);color:var(--ink)}
+#who svg{width:52px;height:52px;display:block;margin:auto}
+#who b{font-weight:800;font-size:20px}
+#who i{font-style:normal;display:block;font-size:15px}
+.gem{display:inline-block;width:22px;height:22px;background:url(images/gem-blue.webp) center/contain no-repeat;vertical-align:-4px;margin-right:4px}
+.got{display:flex;justify-content:center;gap:8px}.got img{width:84px;height:84px}
+.cup{width:min(118px,40vw);margin:0 auto}
+#prog{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.2;white-space:nowrap}#prog i{flex:1;height:10px;border-radius:5px;background:var(--deep2);overflow:hidden}#prog b{display:block;height:100%;border-radius:5px;background:var(--gold)}
+#play{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center;text-align:center}
+h2{font-size:25px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.02em}
+p{margin:0}
+.die{width:118px;height:118px;border-radius:28px;background:radial-gradient(circle at 35% 25%,#ffedcb,#f3d3a0);margin:6px auto;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;box-shadow:0 7px 0 #c99a58,inset 0 -5px 8px #d9ac6c80}
+.die i{width:20px;height:20px;border-radius:50%;margin:auto}
+.die i.d{background:#0b6f66;box-shadow:inset 0 3px 3px #06423d}
+.dice{background:none;padding:0;margin:0 auto;width:170px;border-radius:30px}.dice img{display:block;width:100%}
+.dice.spin img{animation:spin .42s linear infinite}
+@keyframes spin{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(180deg)}100%{transform:translateY(0) rotate(360deg)}}
+.q{background:#fff;color:var(--ink);border-radius:18px;padding:10px;font-size:40px;font-weight:800;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q span{display:inline-block;min-width:66px;border-radius:12px;background:#ffeaa6;padding:0 8px;min-height:48px;vertical-align:bottom}
+.hint{background:#fff;color:var(--ink);border-radius:18px;padding:10px;font-size:16px}
+.hint svg{display:block;width:100%;max-width:290px;max-height:118px;margin:6px auto 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{font-size:27px;min-height:52px;background:#e9f7f8;color:var(--ink)}
+.pad .ok{background:var(--gold)}
+.pad button:disabled{opacity:.45}
+#start{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;background:var(--deep);overflow-y:auto}
+#start[hidden]{display:none}
+.scene{position:relative;flex:1 1 0;min-height:260px;background:#5cc4f3}
+.scene img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.scene h1{position:absolute;left:14%;top:2%;width:37%;height:43%;margin:0}
+.scene h1 svg{width:100%;height:100%;display:block;overflow:visible;font-weight:800;text-anchor:middle}
+.bob{animation:bob 2.6s ease-in-out infinite}.bob:nth-of-type(2){animation-delay:-.9s}.bob:nth-of-type(3){animation-delay:-1.7s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.pick{display:flex;gap:14px;align-items:stretch;justify-content:center;padding:16px max(16px,calc(50vw - 540px))}
+.pick button{font-size:22px;border-radius:20px;padding:8px 18px}
+.n{flex:1.2;display:flex;align-items:center;justify-content:center;gap:4px;min-height:96px}
+.n svg{width:clamp(44px,6.4vw,76px);height:clamp(44px,6.4vw,76px);flex:none}
+.n b{font-weight:800;margin-right:8px;white-space:nowrap}
+.n[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.pick .go{flex:1;font-size:27px;width:auto}
+.miss{background:#fff;color:var(--ink);border-radius:16px;padding:10px;font-size:18px;max-height:160px;overflow-y:auto}
+dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);max-width:min(460px,92vw);padding:22px}
+dialog::backdrop{background:#04202ecc}
+dialog button{background:#dcecef}dialog .two{display:flex;gap:10px;margin-top:16px}dialog .two button{flex:1}
+.pawn{transition:transform .24s ease-out}
+.num{font-size:25px;font-weight:800;letter-spacing:-.02em;fill:#10303f;text-anchor:middle}
+@media(max-width:860px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;min-height:100%}#map{height:auto;max-height:min(35vh,calc(100vh - 735px));min-height:270px}aside{overflow:visible;padding-inline:max(16px,calc(50vw - 260px))}}
+@media(max-height:700px) and (min-width:861px){#who svg{width:30px;height:30px}.pad button{min-height:44px;font-size:23px}aside{gap:8px;padding-block:8px}.q{font-size:34px;padding:6px}.die{width:96px;height:96px;padding:12px}.dice{width:130px}.hint{padding:6px}.hint svg{max-height:88px}}
+@media(orientation:portrait){.scene{flex:0 0 auto;aspect-ratio:16/9;min-height:0}.pick{flex:1;flex-direction:column;justify-content:center;padding-block:24px;gap:18px}.pick button{flex:0 1 auto}.n{min-height:130px}.n svg{width:clamp(56px,13vw,110px);height:clamp(56px,13vw,110px)}.pick .go{flex:0 0 auto;min-height:84px}}
+@media(prefers-reduced-motion:reduce){.dice.spin img,.bob{animation:none}.pawn{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="c0" viewBox="0 0 100 100"><image href="images/crab.webp" width="100" height="100"/></symbol>
+<symbol id="c1" viewBox="0 0 100 100"><image href="images/turtle.webp" width="100" height="100"/></symbol>
+<symbol id="c2" viewBox="0 0 100 100"><image href="images/octopus.webp" width="100" height="100"/></symbol>
+</defs></svg>
+<section id="start"><div class="scene"><img src="images/start.webp" alt="지도를 든 두 어린이가 보물섬을 가리키는 그림"><h1 aria-label="덧셈 뺄셈 보물섬"><svg viewBox="0 0 520 330" aria-hidden="true"><defs><linearGradient id="t1" gradientUnits="userSpaceOnUse" x1="0" y1="-135" x2="0" y2="15"><stop offset="0" stop-color="#fff27a"/><stop offset=".5" stop-color="#ffcf2e"/><stop offset="1" stop-color="#ff9416"/></linearGradient><linearGradient id="t2" gradientUnits="userSpaceOnUse" x1="0" y1="-135" x2="0" y2="15"><stop offset="0" stop-color="#ffb3a0"/><stop offset=".5" stop-color="#ff6f7d"/><stop offset="1" stop-color="#f0356b"/></linearGradient><linearGradient id="t3" gradientUnits="userSpaceOnUse" x1="0" y1="-135" x2="0" y2="15"><stop offset="0" stop-color="#a4fbe0"/><stop offset=".5" stop-color="#2fdcc6"/><stop offset="1" stop-color="#0a9fc0"/></linearGradient></defs>
+<g class="bob"><g transform="translate(98 268) rotate(-8)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">보</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#c65a00" stroke="#c65a00" stroke-width="3">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t1)" stroke="url(#t1)" stroke-width="3">보</text></g></g><g class="bob"><g transform="translate(262 268) rotate(3)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">물</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#a81b45" stroke="#a81b45" stroke-width="3">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t2)" stroke="url(#t2)" stroke-width="3">물</text></g></g><g class="bob"><g transform="translate(428 268) rotate(8)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">섬</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#04616f" stroke="#04616f" stroke-width="3">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t3)" stroke="url(#t3)" stroke-width="3">섬</text></g></g>
+<path d="M66 34L16 44l22 26-18 30 58-6zM454 34l50 10-22 26 18 30-58-6z" fill="#b8263f"/><path d="M58 24Q260-14 462 24l-8 64Q260 52 66 88z" fill="#ff4f5e" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path id="arc" d="M66 71Q260 34 454 71" fill="none"/><text font-size="46" fill="#fff" stroke="#a51d36" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="3"><textPath href="#arc" startOffset="50%">덧셈 뺄셈</textPath></text>
+<image href="images/star.webp" x="66" y="16" width="62" height="62" transform="rotate(-14 97 47)"/><image href="images/star.webp" x="392" y="16" width="62" height="62" transform="rotate(14 423 47)"/><image href="images/gem-blue.webp" x="-18" y="252" width="66" height="66" transform="rotate(-16 15 285)"/><image href="images/gem-pink.webp" x="478" y="250" width="66" height="66" transform="rotate(16 511 283)"/></svg></h1></div>
+<div class="pick"><button class="n" data-n="2"><b>2명</b><svg aria-hidden="true"><use href="#c0"/></svg><svg aria-hidden="true"><use href="#c1"/></svg></button><button class="n" data-n="3"><b>3명</b><svg aria-hidden="true"><use href="#c0"/></svg><svg aria-hidden="true"><use href="#c1"/></svg><svg aria-hidden="true"><use href="#c2"/></svg></button><button class="go" data-do="start">탐험 시작</button></div></section>
+<main>
+<svg id="map" viewBox="0 0 1000 690" role="img" aria-label="보물섬 지도">
+<g fill="none" stroke="var(--wave)" stroke-width="6" stroke-linecap="round"><path d="M160 40q15-14 30 0t30 0M930 330q14-13 28 0t28 0M130 676q12-12 24 0t24 0M905 640q14-13 28 0t28 0M600 28q14-13 28 0t28 0"/></g>
+<path d="M50 560C10 440 40 380 50 290 50 130 170 40 330 55 470 20 600 70 740 50 880 60 900 190 900 280 960 370 985 520 910 610 760 700 600 660 450 672 280 690 90 690 50 560z" fill="var(--shoal)"/>
+<path d="M72 550C38 440 62 390 74 290 74 150 190 66 330 78 470 46 600 92 730 74 850 82 876 190 876 285 930 380 950 510 890 590 750 672 600 636 450 650 290 662 110 668 72 550z" fill="var(--sand2)"/>
+<path d="M72 538C38 428 62 378 74 278 74 138 190 54 330 66 470 34 600 80 730 62 850 70 876 178 876 273 930 368 950 498 890 578 750 660 600 624 450 638 290 650 110 656 72 538z" fill="var(--sand)"/>
+<path d="M120 500C96 420 110 360 124 280 140 160 220 106 330 112 460 88 600 126 720 112 810 120 826 190 826 285 870 380 886 460 840 520 700 560 560 530 440 540 300 548 160 560 120 500z" fill="var(--grass)"/>
+<image href="images/volcano.webp" x="62" y="72" width="200" height="200"/>
+<g id="deco"></g>
+<path id="road" d="M140 580H780C925 580 925 432 780 432H265C125 432 125 290 265 290H700C815 290 815 158 700 158H345" fill="none" stroke="var(--sand2)" stroke-width="30" stroke-linecap="round"/>
+<g id="cells"></g><g id="pawns"></g>
+</svg>
+<aside><header><h1>덧셈 뺄셈 보물섬</h1><button id="snd"></button><button id="new">처음</button></header>
+<div id="who"></div><div id="prog"><span></span><i><b></b></i></div><section id="play" aria-live="polite"></section></aside>
+</main>
+<dialog id="sure"><h2>처음으로 돌아갈까요?</h2><p>지금 하던 게임은 사라져요.</p><div class="two"><button id="no">계속하기</button><button id="yes">처음으로</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),N=26,LAST=N-1,TOTAL=30/* 한 판의 문제 수. 2명과 3명 모두 나누어떨어지는 수로 */,CHEST=[4,9,14,19,23],BOAT=[6,12,17,21];
+const NAME=['꽃게','거북이','문어'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),wait=t=>new Promise(r=>setTimeout(r,t));
+const load=()=>{try{const o=JSON.parse(localStorage.getItem('island-set'));if(o&&(o.n===2||o.n===3))return{n:o.n,snd:o.snd!==false}}catch(e){}return{n:2,snd:true}};
+let set=load(),S={phase:'setup'},busy=false,shown=[0,0,0],die=1,run=0;
+const save=()=>{try{localStorage.setItem('island-set',JSON.stringify(set))}catch(e){}};
+const icon=i=>`<svg aria-hidden="true"><use href="#c${i}"/></svg>`;
+
+/* 소리: 파일 없이 브라우저에서 만든다 */
+let ac;
+const beep=(...notes)=>{if(!set.snd)return;try{ac??=new AudioContext();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
+
+/* 문제: 크기 0은 한 자리와 한 자리, 1은 두 자리와 한 자리, 2는 두 자리와 두 자리. 받아올림과 받아내림은 없다 */
+function make(size,plus){
+  let a,b;
+  if(size===0){if(plus){a=rnd(1,8);b=rnd(1,9-a)}else{a=rnd(2,9);b=rnd(1,a)}}
+  else if(size===1){const u=plus?rnd(0,8):rnd(1,9);a=rnd(1,9)*10+u;b=plus?rnd(1,9-u):rnd(1,u)}
+  else if(plus){const t=rnd(1,8),u=rnd(0,9);a=t*10+u;b=rnd(1,9-t)*10+rnd(0,9-u)}
+  else do{const t=rnd(1,9),u=rnd(0,9);a=t*10+u;b=rnd(1,t)*10+rnd(0,u)}while(a===b);
+  return{a,b,plus,ans:plus?a+b:a-b};
+}
+const text=q=>`${q.a} ${q.plus?'+':'−'} ${q.b}`;
+/* 사람마다 여섯 종류(크기 셋, 덧셈과 뺄셈)를 한 번씩 섞은 뒤 다시 섞어, 모두에게 골고루 나온다 */
+function fresh(p){
+  if(!p.bag?.length){p.bag=[0,1,2,3,4,5];for(let i=5;i;i--){const j=rnd(0,i);[p.bag[i],p.bag[j]]=[p.bag[j],p.bag[i]]}}
+  const c=p.bag.pop();let q,k=0;do q=make(c%3,c<3);while(S.asked.includes(text(q))&&++k<30);
+  S.asked=[...S.asked,text(q)].slice(-12);return q}
+
+/* 힌트 그림 */
+function hint(q){
+  const A='#ff7a5c',B='#2f8fd0',X='#c9d4d8',cross=(x,y,r)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="#7d1f0e" stroke-width="3"/>`;
+  let s='',h;const small=Math.max(q.a,q.ans)<=18;
+  if(small){const n=q.plus?q.a+q.b:q.a;h=n>10?62:32;
+    for(let i=0;i<n;i++){const x=16+i%10*27+(i%10>4?10:0),y=16+Math.floor(i/10)*30,off=!q.plus&&i>=n-q.b;s+=`<circle cx="${x}" cy="${y}" r="11" fill="${q.plus?(i<q.a?A:B):off?X:A}"/>${off?cross(x,y,7):''}`}
+  }else{h=0;const line=(n,c,gone,y)=>{const t=Math.floor(n/10),u=n%10,gt=Math.floor(gone/10),gu=gone%10;
+      for(let i=0;i<t;i++){const off=i>=t-gt;s+=`<rect x="${6+i*16}" y="${y}" width="11" height="58" rx="3" fill="${off?X:c}"/>${off?cross(11.5+i*16,y+29,6):''}`}
+      for(let i=0;i<u;i++){const off=i>=u-gu,x=176+i%5*23,yy=y+16+Math.floor(i/5)*26;s+=`<circle cx="${x}" cy="${yy}" r="9" fill="${off?X:c}"/>${off?cross(x,yy,6):''}`}};
+    line(q.a,A,q.plus?0:q.b,4);h=66;if(q.plus){line(q.b,B,0,74);h=136}}
+  const say=small?(q.plus?'모두 세면 돼요':'지우고 남은 것을 세면 돼요'):(q.plus?'막대는 10, 동그라미는 1. 모두 더해요':'막대는 10, 동그라미는 1. 남은 것을 세요');
+  return `<div class="hint">${say}<svg viewBox="0 0 296 ${h}" aria-hidden="true">${s}</svg></div>`;
+}
+
+/* 지도 */
+const road=$('road'),len=road.getTotalLength(),P=Array.from({length:N},(_,i)=>road.getPointAtLength(len*i/LAST));
+$('cells').innerHTML=P.map((p,i)=>{const c=CHEST.includes(i),b=BOAT.includes(i),f=c?'#ffc928':b?'#5cc8ef':'#fff';
+  if(i===LAST)return `<ellipse cx="${p.x}" cy="${p.y+34}" rx="68" ry="16" fill="#0003"/><image href="images/chest-open.webp" x="${p.x-66}" y="${p.y-88}" width="132" height="132"/>`;
+  return `<circle cx="${p.x}" cy="${p.y+6}" r="37" fill="#9a6a2c"/><circle cx="${p.x}" cy="${p.y}" r="37" fill="${f}"/>`+(c?`<image href="images/chest.webp" x="${p.x-29}" y="${p.y-33}" width="58" height="58"/>`:b?`<image href="images/ship.webp" x="${p.x-29}" y="${p.y-32}" width="58" height="58"/>`:`<text class="num" x="${p.x}" y="${p.y+9}">${i||'출발'}</text>`)}).join('');
+$('deco').innerHTML=[[300,325,62],[470,330,54],[640,328,62],[380,466,58],[560,470,50],[700,466,60],[470,188,56],[600,186,60],[830,300,62],[80,330,64]].map(([x,y,w])=>`<image href="images/palm.webp" x="${x-6}" y="${y-4}" width="${w*1.2}" height="${w*1.2}"/>`).join('')+`<image href="images/ship.webp" x="868" y="30" width="128" height="128"/><image href="images/coins.webp" x="738" y="338" width="46" height="46"/><image href="images/key.webp" x="196" y="478" width="52" height="52"/><image href="images/gem-pink.webp" x="282" y="494" width="38" height="38"/>`;
+function pawns(){
+  const n=S.p?S.p.length:set.n;
+  if($('pawns').children.length!==n)$('pawns').innerHTML=Array.from({length:n},(_,i)=>`<g class="pawn"><ellipse cx="0" cy="25" rx="27" ry="8" fill="#0004"/><use href="#c${i}" x="-44" y="-58" width="88" height="88"/></g>`).join('');
+  [...$('pawns').children].forEach((g,i)=>{const same=[...Array(n).keys()].filter(j=>shown[j]===shown[i]),k=same.indexOf(i)-(same.length-1)/2,p=P[shown[i]];g.style.transform=`translate(${p.x+k*42}px,${p.y-12}px)`});
+}
+
+/* 화면 */
+const face=n=>{const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];return `<div class="die" role="img" aria-label="주사위 ${n}">${Array.from({length:9},(_,i)=>`<i class="${on.includes(i)?'d':''}"></i>`).join('')}</div>`};
+const prize=i=>i===LAST?3:CHEST.includes(i)?2:1;
+function draw(){
+  $('snd').textContent=set.snd?'소리 켬':'소리 끔';
+  $('new').hidden=S.phase==='setup';
+  $('who').hidden=S.phase==='setup';$('who').style.display=S.phase==='setup'?'none':'';
+  if(S.p)$('who').innerHTML=S.p.map((p,i)=>`<div class="${i===S.t&&S.phase!=='end'?'on':''}">${icon(i)}<i>${NAME[i]}</i><b><span class="gem"></span>${p.gem}</b></div>`).join('');
+  if(S.p){const c=Math.min(TOTAL,(S.c||0)+(S.phase==='end'?0:1));$('prog').firstElementChild.textContent=`${c} / ${TOTAL}문제`;$('prog').querySelector('b').style.width=c/TOTAL*100+'%'}
+  pawns();
+  const el=$('play');
+  $('start').hidden=S.phase!=='setup';document.querySelector('main').inert=S.phase==='setup';
+  document.querySelectorAll('.n').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===set.n));
+  if(S.phase==='setup')el.innerHTML='';
+  else if(S.phase==='roll')el.innerHTML=`<h2>${NAME[S.t]} 차례예요</h2><button class="dice ${busy?'spin':''}" data-do="roll" aria-label="주사위 굴리기"><img src="images/dice.webp" alt=""></button>${busy?'<p>데굴데굴…</p>':'<button class="go" data-do="roll">주사위 굴리기</button>'}`;
+  else if(S.phase==='ask'&&busy)el.innerHTML=`<h2>${die}칸 앞으로!</h2>${face(die)}`;
+  else if(S.phase==='ask'){const g=prize(S.p[S.t].at);
+    el.innerHTML=`<p>맞히면 보석 ${g}개${BOAT.includes(S.p[S.t].at)?', 그리고 2칸 더!':''}</p><div class="q">${text(S.q)} = <span>${S.inp}</span></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button data-do="del">지움</button><button data-k="0">0</button><button class="ok" data-do="ok" ${S.inp?'':'disabled'}>확인</button></div>`}
+  else if(S.phase==='done')el.innerHTML=`<h2>${S.won?`정답! 보석 ${S.won}개`:'아쉬워요! 답을 같이 봐요'}</h2>${S.won?`<div class="got">${Array.from({length:S.won},(_,i)=>`<img src="images/gem-${i%2?'pink':'blue'}.webp" alt="">`).join('')}</div>`:''}<div class="q">${text(S.q)} = ${S.q.ans}</div>${S.won?(S.sail?'<p>해적선를 타고 2칸 더 갔어요</p>':''):hint(S.q)}${S.p[S.t].at===LAST?`<p>큰 보물상자 도착!${(S.c||0)+1<TOTAL?' 출발로 돌아가 또 탐험해요':''}</p>`:''}${busy?'':`<button class="go" data-do="next">${(S.c||0)+1>=TOTAL?'결과 보기':'다음 차례'}</button>`}`;
+  else if(S.phase==='end'){const top=Math.max(...S.p.map(p=>p.gem)),w=S.p.map((p,i)=>p.gem===top?i:-1).filter(i=>i>=0);
+    el.innerHTML=`<img class="cup" src="images/trophy.webp" alt=""><h2>${w.length>1?`${w.map(i=>NAME[i]).join(', ')} 공동 우승!`:`${NAME[w[0]]} 우승!`}</h2><p>모두 함께 보석 ${S.p.reduce((s,p)=>s+p.gem,0)}개를 찾았어요</p><div class="miss">${S.miss.length?`다시 볼 문제<br>${S.miss.map(m=>`${NAME[m.i]}: ${m.s}`).join('<br>')}`:'다시 볼 문제가 없어요!'}</div><button class="go" data-do="start">한 판 더</button><button data-do="home">인원 바꾸기</button>`}
+}
+async function walk(i,to,id){while(shown[i]<to){shown[i]++;pawns();beep(330+shown[i]*12);if(!calm)await wait(280);if(id!==run)return false}return true}
+
+const act={
+  start(){run++;busy=false;die=1;shown=[0,0,0];S={phase:'roll',t:0,c:0,p:Array.from({length:set.n},()=>({at:0,gem:0,bag:[]})),asked:[],miss:[],q:null,inp:'',won:0,sail:false};beep(392,523,659);draw()},
+  home(){run++;busy=false;S={phase:'setup'};shown=[0,0,0];draw()},
+  async roll(){if(busy||S.phase!=='roll')return;const id=run;busy=true;die=rnd(1,6);draw();
+    for(let k=0;k<(calm?1:9);k++){beep(220+k*20);await wait(95);if(id!==run)return}
+    const p=S.p[S.t];p.at=Math.min(LAST,p.at+die);S.q=fresh(p);S.inp='';S.phase='ask';draw();
+    await wait(600);if(id!==run||!await walk(S.t,p.at,id))return;
+    await wait(200);if(id!==run)return;busy=false;draw()},
+  del(){S.inp=S.inp.slice(0,-1);draw()},
+  async ok(){if(busy||S.phase!=='ask'||!S.inp)return;const p=S.p[S.t],id=run;
+    if(+S.inp===S.q.ans){S.won=prize(p.at);p.gem+=S.won;S.sail=BOAT.includes(p.at);if(S.sail)p.at+=2;S.phase='done';beep(523,659,784,1047);
+      if(S.sail){busy=true;draw();if(!await walk(S.t,p.at,id))return;busy=false}}
+    else{beep(260,210);S.inp='';S.won=0;S.sail=false;S.phase='done';S.miss.push({i:S.t,s:`${text(S.q)} = ${S.q.ans}`})}
+    draw()},
+  next(){if(busy||S.phase!=='done')return;S.c=(S.c||0)+1;if(S.c>=TOTAL){S.phase='end';beep(523,659,784,1047,784,1047);draw();return}
+    const p=S.p[S.t];if(p.at===LAST)p.at=shown[S.t]=0;S.t=(S.t+1)%S.p.length;S.phase='roll';draw()}
+};
+const key=k=>{if(!busy&&S.phase==='ask'&&S.inp.length<2){S.inp=(S.inp==='0'?'':S.inp)+k;draw()}};
+for(const box of [$('play'),$('start')])box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.do)act[d.do]();else if(d.k)key(d.k);
+  else{set.n=+d.n;save();draw()}});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.closest?.('button')&&e.key==='Enter')return;
+  if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace'&&S.phase==='ask'&&!busy)act.del();
+  else if(e.key==='Enter'){if(S.phase==='ask')act.ok();else if(S.phase==='roll')act.roll();else if(S.phase==='done')act.next()}});
+$('snd').onclick=()=>{set.snd=!set.snd;save();draw();beep(660)};
+
+$('new').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();act.home()};
+const hot=window.claude?.hot,boot=d=>{if(d?.S){S=d.S;die=d.die||1;if(S.p)shown=[0,1,2].map(i=>S.p[i]?.at??0)}draw()};
+hot?.snapshot?.(()=>({S,die}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
