@@ -30,7 +30,10 @@ header button{font-size:14px;padding-inline:10px}
 #who b{font-weight:800;font-size:20px}
 #who i{font-style:normal;display:block;font-size:15px}
 .gem{display:inline-block;width:22px;height:22px;background:url(images/gem-blue.webp) center/contain no-repeat;vertical-align:-4px;margin-right:4px}
-.got{display:flex;justify-content:center;gap:8px}.got img{width:84px;height:84px}
+.got{flex-wrap:wrap;display:flex;justify-content:center;gap:8px}.got img{width:84px;height:84px}
+.cards{display:flex;gap:10px}.cards button{flex:1;height:170px;border-radius:18px;background:#8f5be8;border:5px solid #fff;font-size:64px;font-weight:800;color:#fff;box-shadow:0 6px 0 #5a2fb0}.cards.bad button{background:#4d5b66;box-shadow:0 6px 0 #27323a}
+.open{background:#fff;color:var(--ink);border:7px solid #8f5be8;border-radius:24px;padding:14px;animation:flip .35s ease-out}.open.bad{border-color:#7b8a96}.open img{width:130px;height:130px}
+@keyframes flip{from{transform:scaleX(0)}}
 .cup{width:min(118px,40vw);margin:0 auto}
 #prog{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;font-size:19px;font-weight:800;line-height:1.2}#prog i{height:14px;border-radius:7px;background:var(--deep2);overflow:hidden}#prog b{display:block;height:100%;border-radius:7px;background:var(--gold)}#prog span{grid-column:1/-1}#prog img{width:30px;height:30px;margin:-8px 0}
 #prog.last span{color:var(--gold)}
@@ -79,7 +82,7 @@ dialog button{background:#dcecef}dialog .two{display:flex;gap:10px;margin-top:16
 @media(max-width:860px),(orientation:portrait){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;min-height:100%}#map{height:auto;max-height:min(35vh,calc(100vh - 735px));min-height:270px}aside{overflow:visible;padding-inline:max(16px,calc(50vw - 260px))}}
 @media(max-height:700px) and (min-width:861px){#who svg{width:30px;height:30px}.pad button{min-height:44px;font-size:23px}aside{gap:8px;padding-block:8px}.q{font-size:34px;padding:6px}.die{width:110px;height:110px}.dice{width:130px}.hint{padding:6px}.hint svg{max-height:88px}}
 @media(orientation:portrait){.scene{flex:0 0 auto;aspect-ratio:16/9;min-height:0}.pick{flex:1;flex-direction:column;justify-content:center;padding-block:24px;gap:18px}.pick button{flex:0 1 auto}.n{min-height:130px}.n svg{width:clamp(56px,13vw,110px);height:clamp(56px,13vw,110px)}.pick .go{flex:0 0 auto;min-height:84px}}
-@media(prefers-reduced-motion:reduce){.dice.spin img,.bob{animation:none}.pawn{transition:none}}
+@media(prefers-reduced-motion:reduce){.dice.spin img,.bob,.open{animation:none}.pawn{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="crown" viewBox="0 0 60 50"><path d="M7 14l13 11L30 7l10 18 13-11-5 28q-18 5-36 0z" fill="#ffd23f" stroke="#a35f00" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 35q18 5 36 0l-1 7q-17 5-34 0z" fill="#f2a51f"/><g stroke="#a35f00" stroke-width="2.5"><circle cx="7" cy="13" r="4.5" fill="#4fd8ff"/><circle cx="30" cy="7" r="5" fill="#ff5b8a"/><circle cx="53" cy="13" r="4.5" fill="#4fd8ff"/></g></symbol>
@@ -91,7 +94,7 @@ dialog button{background:#dcecef}dialog .two{display:flex;gap:10px;margin-top:16
 <g class="bob"><g transform="translate(98 268) rotate(-8)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">보</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#c65a00" stroke="#c65a00" stroke-width="3">보</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t1)" stroke="url(#t1)" stroke-width="3">보</text></g></g><g class="bob"><g transform="translate(262 268) rotate(3)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">물</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#a81b45" stroke="#a81b45" stroke-width="3">물</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t2)" stroke="url(#t2)" stroke-width="3">물</text></g></g><g class="bob"><g transform="translate(428 268) rotate(8)"><text y="0" font-size="158" stroke-linejoin="round" dy="11" fill="#0b3448" stroke="#0b3448" stroke-width="46">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="#0b3448" stroke="#0b3448" stroke-width="46">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="#fff" stroke="#fff" stroke-width="32">섬</text><text y="0" font-size="158" stroke-linejoin="round" dy="6" fill="#04616f" stroke="#04616f" stroke-width="3">섬</text><text y="0" font-size="158" stroke-linejoin="round" fill="url(#t3)" stroke="url(#t3)" stroke-width="3">섬</text></g></g>
 <path d="M66 34L16 44l22 26-18 30 58-6zM454 34l50 10-22 26 18 30-58-6z" fill="#b8263f"/><path d="M58 24Q260-14 462 24l-8 64Q260 52 66 88z" fill="#ff4f5e" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
 <path id="arc" d="M66 71Q260 34 454 71" fill="none"/><text font-size="46" fill="#fff" stroke="#a51d36" stroke-width="7" stroke-linejoin="round" paint-order="stroke" letter-spacing="3"><textPath href="#arc" startOffset="50%">덧셈 뺄셈</textPath></text>
-<image href="images/star.webp" x="66" y="16" width="62" height="62" transform="rotate(-14 97 47)"/><image href="images/star.webp" x="392" y="16" width="62" height="62" transform="rotate(14 423 47)"/><image href="images/gem-blue.webp" x="-18" y="252" width="66" height="66" transform="rotate(-16 15 285)"/><image href="images/gem-pink.webp" x="478" y="250" width="66" height="66" transform="rotate(16 511 283)"/></svg></h1><p class="goal">30문제를 풀고 <b>보석을 가장 많이 모으면 승리!</b></p></div>
+<image href="images/star.webp" x="66" y="16" width="62" height="62" transform="rotate(-14 97 47)"/><image href="images/star.webp" x="392" y="16" width="62" height="62" transform="rotate(14 423 47)"/><image href="images/gem-blue.webp" x="-18" y="252" width="66" height="66" transform="rotate(-16 15 285)"/><image href="images/gem-pink.webp" x="478" y="250" width="66" height="66" transform="rotate(16 511 283)"/></svg></h1><p class="goal">보물상자에 도착하면 끝! <b>보석이 가장 많으면 승리!</b></p></div>
 <div class="pick"><button class="n" data-n="2"><b>2명</b><svg aria-hidden="true"><use href="#c0"/></svg><svg aria-hidden="true"><use href="#c1"/></svg></button><button class="n" data-n="3"><b>3명</b><svg aria-hidden="true"><use href="#c0"/></svg><svg aria-hidden="true"><use href="#c1"/></svg><svg aria-hidden="true"><use href="#c2"/></svg></button><button class="go" data-do="start">탐험 시작</button></div></section>
 <section id="fin" aria-live="polite" hidden></section>
 <main>
@@ -107,18 +110,23 @@ dialog button{background:#dcecef}dialog .two{display:flex;gap:10px;margin-top:16
 <g id="cells"></g><g id="pawns"></g>
 </svg>
 <aside><header><h1>덧셈 뺄셈 보물섬</h1><button id="snd"></button><button id="new">처음</button></header>
-<div id="who"></div><div id="prog"><span></span><i><b></b></i><img src="images/trophy.webp" alt=""></div><section id="play" aria-live="polite"></section></aside>
+<div id="who"></div><div id="prog"><span></span><i><b></b></i><img src="images/chest-open.webp" alt=""></div><section id="play" aria-live="polite"></section></aside>
 </main>
 <dialog id="sure"><h2>처음으로 돌아갈까요?</h2><p>지금 하던 게임은 사라져요.</p><div class="two"><button id="no">계속하기</button><button id="yes">처음으로</button></div></dialog>
 <script>
 {
-const $=i=>document.getElementById(i),N=26,LAST=N-1,TOTAL=30/* 한 판의 문제 수. 2명과 3명 모두 나누어떨어지는 수로 */,CHEST=[4,9,14,19,23],BOAT=[6,12,17,21];
+const $=i=>document.getElementById(i),N=26,LAST=N-1,FACES=3/* 주사위에서 나오는 가장 큰 수. 키우면 게임이 짧아진다 */,CHEST=[4,9,14,19,23],BOAT=[6,12,17,21],MYST=[2,7,10,13,16,20,22];
+/* ? 칸 카드. go는 움직일 칸 수, gem은 얻거나 잃는 보석 */
+const GOOD=[{img:'coins',t:'금화 발견!',d:'보석 2개를 더 얻어요',gem:2},{img:'ship',t:'순풍이 불어요!',d:'3칸 앞으로 가요',go:3},{img:'dice',t:'한 번 더!',d:'주사위를 또 굴려요',again:1},{img:'star',t:'행운의 별!',d:'다음 문제는 보석이 2배예요',x2:1},{img:'chest-open',t:'보물 나누기!',d:'모두 보석 1개씩 얻어요',all:1}];
+const BAD=[{img:'volcano',t:'화산이 펑!',d:'3칸 뒤로 도망가요',go:-3},{img:'gem-blue',t:'앗, 보석이 퐁당!',d:'보석 1개를 잃어요',gem:-1},{img:'map',t:'길을 잃었어요!',d:'2칸 뒤로 가요',go:-2},{img:'palm',t:'야자수에서 낮잠',d:'친구들만 1칸 앞으로 가요',push:1},{img:'key',t:'휴, 살았다!',d:'아무 일도 없어요'}];
 const NAME=['꽃게','거북이','문어'];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),wait=t=>new Promise(r=>setTimeout(r,t));
 const load=()=>{try{const o=JSON.parse(localStorage.getItem('island-set'));if(o&&(o.n===2||o.n===3))return{n:o.n,snd:o.snd!==false}}catch(e){}return{n:2,snd:true}};
 let set=load(),S={phase:'setup'},busy=false,shown=[0,0,0],die=1,run=0;
 const save=()=>{try{localStorage.setItem('island-set',JSON.stringify(set))}catch(e){}};
+/* 누가 큰 보물상자에 닿으면 그 바퀴의 남은 사람만 한 번씩 더 하고 끝난다 */
+const arrived=()=>S.p.some(p=>p.at===LAST),over=()=>arrived()&&S.t===S.p.length-1;
 const icon=i=>`<svg aria-hidden="true"><use href="#c${i}"/></svg>`;
 
 /* 소리: 파일 없이 브라우저에서 만든다 */
@@ -157,9 +165,9 @@ function hint(q){
 
 /* 지도 */
 const road=$('road'),len=road.getTotalLength(),P=Array.from({length:N},(_,i)=>road.getPointAtLength(len*i/LAST));
-$('cells').innerHTML=P.map((p,i)=>{const c=CHEST.includes(i),b=BOAT.includes(i),f=c?'#ffc928':b?'#5cc8ef':'#fff';
+$('cells').innerHTML=P.map((p,i)=>{const c=CHEST.includes(i),b=BOAT.includes(i),m=MYST.includes(i),f=c?'#ffc928':b?'#5cc8ef':m?'#8f5be8':'#fff';
   if(i===LAST)return `<ellipse cx="${p.x}" cy="${p.y+34}" rx="68" ry="16" fill="#0003"/><image href="images/chest-open.webp" x="${p.x-66}" y="${p.y-88}" width="132" height="132"/>`;
-  return `<circle cx="${p.x}" cy="${p.y+6}" r="37" fill="#9a6a2c"/><circle cx="${p.x}" cy="${p.y}" r="37" fill="${f}"/>`+(c?`<image href="images/chest.webp" x="${p.x-29}" y="${p.y-33}" width="58" height="58"/>`:b?`<image href="images/ship.webp" x="${p.x-29}" y="${p.y-32}" width="58" height="58"/>`:`<text class="num" x="${p.x}" y="${p.y+9}">${i||'출발'}</text>`)}).join('');
+  return `<circle cx="${p.x}" cy="${p.y+6}" r="37" fill="#9a6a2c"/><circle cx="${p.x}" cy="${p.y}" r="37" fill="${f}"/>`+(c?`<image href="images/chest.webp" x="${p.x-29}" y="${p.y-33}" width="58" height="58"/>`:b?`<image href="images/ship.webp" x="${p.x-29}" y="${p.y-32}" width="58" height="58"/>`:m?`<text class="num" x="${p.x}" y="${p.y+17}" style="font-size:48px;fill:#fff">?</text>`:`<text class="num" x="${p.x}" y="${p.y+9}">${i||'출발'}</text>`)}).join('');
 $('deco').innerHTML=[[300,325,62],[470,330,54],[640,328,62],[380,466,58],[560,470,50],[700,466,60],[470,188,56],[600,186,60],[830,300,62],[80,330,64]].map(([x,y,w])=>`<image href="images/palm.webp" x="${x-6}" y="${y-4}" width="${w*1.2}" height="${w*1.2}"/>`).join('')+`<image href="images/ship.webp" x="868" y="30" width="128" height="128"/><image href="images/coins.webp" x="738" y="338" width="46" height="46"/><image href="images/key.webp" x="196" y="478" width="52" height="52"/><image href="images/gem-pink.webp" x="282" y="494" width="38" height="38"/>`;
 function pawns(){
   const n=S.p?S.p.length:set.n;
@@ -170,14 +178,15 @@ function pawns(){
 /* 화면 */
 const face=n=>`<img class="die" src="images/dice-${n}.webp" alt="주사위 ${n}">`;
 const ready=[1,2,3,4,5,6].map(n=>{const i=new Image();i.src=`images/dice-${n}.webp`;return i});/* 미리 불러와 깜빡임을 막는다 */
-const prize=i=>i===LAST?3:CHEST.includes(i)?2:1;
+const prize=p=>(p.at===LAST?3:CHEST.includes(p.at)?2:1)*(p.x2?2:1);
+const label=()=>S.due?'카드 고르기':S.again?'한 번 더 굴리기':over()?'결과 보기':'다음 차례';
 function draw(){
   $('snd').textContent=set.snd?'소리 켬':'소리 끔';
   $('new').hidden=S.phase==='setup';
   $('who').hidden=S.phase==='setup';$('who').style.display=S.phase==='setup'?'none':'';
   if(S.p)$('who').innerHTML=S.p.map((p,i)=>`<div class="${i===S.t&&S.phase!=='end'?'on':''}">${icon(i)}${p.gem&&p.gem===Math.max(...S.p.map(o=>o.gem))?'<svg class="crown" role="img" aria-label="지금 1등"><use href="#crown"/></svg>':''}<i>${NAME[i]}</i><b><span class="gem"></span>${p.gem}</b></div>`).join('');
-  if(S.p){const c=(S.c||0)+(S.phase==='done'?1:0),left=TOTAL-c,last=S.phase!=='end'&&left<=S.p.length;$('prog').className=last?'last':'';
-    $('prog').firstElementChild.textContent=last?`마지막 바퀴! 남은 문제 ${left}개`:`남은 문제 ${left}개`;$('prog').querySelector('b').style.width=c/TOTAL*100+'%'}
+  if(S.p){const p=S.p[S.t]||S.p[0],at=busy?shown[S.t]:p.at,last=arrived()&&!busy;$('prog').className=last?'last':'';
+    $('prog').firstElementChild.textContent=last?(over()&&(S.phase==='done'||S.phase==='card')&&!S.due&&!S.again?'모두 마쳤어요!':'마지막 기회! 곧 끝나요'):`보물상자까지 ${LAST-at}칸`;$('prog').querySelector('b').style.width=at/LAST*100+'%'}
   $('fin').hidden=S.phase!=='end';
   pawns();
   const el=$('play');
@@ -186,30 +195,42 @@ function draw(){
   if(S.phase==='setup')el.innerHTML='';
   else if(S.phase==='roll')el.innerHTML=`<h2>${NAME[S.t]} 차례예요</h2><button class="dice ${busy?'spin':''}" data-do="roll" aria-label="주사위 굴리기"><img src="images/dice.webp" alt=""></button>${busy?'<p>데굴데굴…</p>':'<button class="go" data-do="roll">주사위 굴리기</button>'}`;
   else if(S.phase==='ask'&&busy)el.innerHTML=`<h2>${die}칸 앞으로!</h2>${face(die)}`;
-  else if(S.phase==='ask'){const g=prize(S.p[S.t].at);
-    el.innerHTML=`<p>맞히면 보석 ${g}개${BOAT.includes(S.p[S.t].at)?', 그리고 2칸 더!':''}</p><div class="q">${text(S.q)} = <span>${S.inp}</span></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button data-do="del">지움</button><button data-k="0">0</button><button class="ok" data-do="ok" ${S.inp?'':'disabled'}>확인</button></div>`}
-  else if(S.phase==='done')el.innerHTML=`<h2>${S.won?`정답! 보석 ${S.won}개`:'아쉬워요! 답을 같이 봐요'}</h2>${S.won?`<div class="got">${Array.from({length:S.won},(_,i)=>`<img src="images/gem-${i%2?'pink':'blue'}.webp" alt="">`).join('')}</div>`:''}<div class="q">${text(S.q)} = ${S.q.ans}</div>${S.won?(S.sail?'<p>해적선를 타고 2칸 더 갔어요</p>':''):hint(S.q)}${S.p[S.t].at===LAST?`<p>큰 보물상자 도착!${(S.c||0)+1<TOTAL?` 남은 문제 ${TOTAL-(S.c||0)-1}개를 풀면 끝나요`:''}</p>`:''}${busy?'':`<button class="go" data-do="next">${(S.c||0)+1>=TOTAL?'결과 보기':'다음 차례'}</button>`}`;
+  else if(S.phase==='ask'){const g=prize(S.p[S.t]);
+    el.innerHTML=`<p>맞히면 보석 ${g}개${BOAT.includes(S.p[S.t].at)?', 그리고 2칸 더!':''}${MYST.includes(S.p[S.t].at)?'와 보너스 카드!<br>틀리면 벌칙 카드':''}${S.p[S.t].x2?'<br>행운의 별! 보석 2배':''}</p><div class="q">${text(S.q)} = <span>${S.inp}</span></div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button data-do="del">지움</button><button data-k="0">0</button><button class="ok" data-do="ok" ${S.inp?'':'disabled'}>확인</button></div>`}
+  else if(S.phase==='done')el.innerHTML=`<h2>${S.won?`정답! 보석 ${S.won}개`:'아쉬워요! 답을 같이 봐요'}</h2>${S.won?`<div class="got">${Array.from({length:S.won},(_,i)=>`<img src="images/gem-${i%2?'pink':'blue'}.webp" alt="">`).join('')}</div>`:''}<div class="q">${text(S.q)} = ${S.q.ans}</div>${S.won?(S.sail?'<p>해적선를 타고 2칸 더 갔어요</p>':''):hint(S.q)}${S.p[S.t].at===LAST?`<p>큰 보물상자 도착!${over()?'':' 남은 친구만 한 번씩 더 해요'}</p>`:''}${busy?'':`<button class="go" data-do="next">${label()}</button>`}`;
+  else if(S.phase==='pick')el.innerHTML=`<h2>${S.won?'보너스 카드':'벌칙 카드'}를 골라요</h2><div class="cards ${S.won?'':'bad'}">${[1,2,3].map(n=>`<button data-do="card" aria-label="${n}번째 카드">?</button>`).join('')}</div>`;
+  else if(S.phase==='card')el.innerHTML=`<div class="open ${S.won?'':'bad'}"><img src="images/${S.card.img}.webp" alt=""><h2>${S.card.t}</h2><p>${S.card.d}</p></div>${busy?'':`<button class="go" data-do="next">${label()}</button>`}`;
   else if(S.phase==='end'){const top=Math.max(...S.p.map(p=>p.gem)),w=S.p.map((p,i)=>p.gem===top?i:-1).filter(i=>i>=0);el.innerHTML='';
     $('fin').innerHTML=`<h1>탐험 끝!</h1><img class="cup" src="images/trophy.webp" alt=""><h2>${w.length>1?`${w.map(i=>NAME[i]).join(', ')} 공동 우승!`:`${NAME[w[0]]} 우승!`}</h2><div class="rank">${S.p.map((p,i)=>`<div class="${p.gem===top?'win':''}">${S.p.filter(o=>o.gem>p.gem).length+1}등${icon(i)}${NAME[i]}<b><span class="gem"></span>${p.gem}</b></div>`).join('')}</div><div class="miss">${S.miss.length?`다시 볼 문제<br>${S.miss.map(m=>`${NAME[m.i]}: ${m.s}`).join('<br>')}`:'다시 볼 문제가 없어요!'}</div><div class="two"><button class="go" data-do="start">한 판 더</button><button data-do="home">처음 화면</button></div>`}
 }
-async function walk(i,to,id){while(shown[i]<to){shown[i]++;pawns();beep(330+shown[i]*12);if(!calm)await wait(280);if(id!==run)return false}return true}
+async function walk(i,to,id){while(shown[i]!==to){shown[i]+=Math.sign(to-shown[i]);pawns();beep(330+shown[i]*12);if(!calm)await wait(280);if(id!==run)return false}return true}
 
 const act={
-  start(){run++;busy=false;die=1;shown=[0,0,0];S={phase:'roll',t:0,c:0,p:Array.from({length:set.n},()=>({at:0,gem:0,bag:[]})),asked:[],miss:[],q:null,inp:'',won:0,sail:false};beep(392,523,659);draw()},
+  start(){run++;busy=false;die=1;shown=[0,0,0];S={phase:'roll',t:0,p:Array.from({length:set.n},()=>({at:0,gem:0,bag:[]})),asked:[],miss:[],q:null,inp:'',won:0,sail:false,due:false,again:false,card:null};beep(392,523,659);draw()},
   home(){run++;busy=false;S={phase:'setup'};shown=[0,0,0];draw()},
-  async roll(){if(busy||S.phase!=='roll')return;const id=run;busy=true;die=rnd(1,6);draw();
+  async roll(){if(busy||S.phase!=='roll')return;const id=run;busy=true;die=rnd(1,FACES);draw();
     for(let k=0;k<(calm?1:9);k++){beep(220+k*20);await wait(95);if(id!==run)return}
     const p=S.p[S.t];p.at=Math.min(LAST,p.at+die);S.q=fresh(p);S.inp='';S.phase='ask';draw();
     await wait(600);if(id!==run||!await walk(S.t,p.at,id))return;
     await wait(200);if(id!==run)return;busy=false;draw()},
   del(){S.inp=S.inp.slice(0,-1);draw()},
   async ok(){if(busy||S.phase!=='ask'||!S.inp)return;const p=S.p[S.t],id=run;
-    if(+S.inp===S.q.ans){S.won=prize(p.at);p.gem+=S.won;S.sail=BOAT.includes(p.at);if(S.sail)p.at+=2;S.phase='done';beep(523,659,784,1047);
+    if(+S.inp===S.q.ans){S.won=prize(p);p.gem+=S.won;p.x2=0;S.sail=BOAT.includes(p.at);S.due=MYST.includes(p.at);if(S.sail)p.at+=2;S.phase='done';beep(523,659,784,1047);
       if(S.sail){busy=true;draw();if(!await walk(S.t,p.at,id))return;busy=false}}
-    else{beep(260,210);S.inp='';S.won=0;S.sail=false;S.phase='done';S.miss.push({i:S.t,s:`${text(S.q)} = ${S.q.ans}`})}
+    else{beep(260,210);S.inp='';S.won=0;p.x2=0;S.sail=false;S.due=MYST.includes(p.at);S.phase='done';S.miss.push({i:S.t,s:`${text(S.q)} = ${S.q.ans}`})}
     draw()},
-  next(){if(busy||S.phase!=='done')return;S.c=(S.c||0)+1;if(S.c>=TOTAL){S.phase='end';beep(523,659,784,1047,784,1047);draw();return}
-    const p=S.p[S.t];if(p.at===LAST)p.at=shown[S.t]=0;S.t=(S.t+1)%S.p.length;S.phase='roll';draw()}
+  /* 카드로는 도착 칸에 닿지 않게 해서, 마지막은 늘 문제를 풀고 끝난다 */
+  async card(){if(busy||S.phase!=='pick')return;const id=run,p=S.p[S.t],deck=S.won?GOOD:BAD,c=deck[rnd(0,deck.length-1)],near=(at,n)=>at===LAST?at:Math.max(0,Math.min(LAST-1,at+n));
+    S.card=c;S.due=false;S.phase='card';busy=true;
+    if(c.gem)p.gem=Math.max(0,p.gem+c.gem);if(c.all)S.p.forEach(o=>o.gem++);if(c.x2)p.x2=1;if(c.again)S.again=true;if(c.go)p.at=near(p.at,c.go);if(c.push)S.p.forEach(o=>{if(o!==p)o.at=near(o.at,1)});
+    if(S.won)beep(659,784,988,1319);else beep(392,330,262);draw();await wait(500);if(id!==run)return;
+    for(let i=0;i<S.p.length;i++)if(!await walk(i,S.p[i].at,id))return;
+    busy=false;draw()},
+  next(){if(busy||S.phase!=='done'&&S.phase!=='card')return;
+    if(S.due){S.phase='pick';draw();return}
+    if(S.again){S.again=false;S.phase='roll';draw();return}
+    if(over()){S.phase='end';beep(523,659,784,1047,784,1047);draw();return}
+    S.t=(S.t+1)%S.p.length;S.phase='roll';draw()}
 };
 const key=k=>{if(!busy&&S.phase==='ask'&&S.inp.length<2){S.inp=(S.inp==='0'?'':S.inp)+k;draw()}};
 for(const box of [$('play'),$('start'),$('fin')])box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -217,11 +238,10 @@ for(const box of [$('play'),$('start'),$('fin')])box.addEventListener('click',e=
   else{set.n=+d.n;save();draw()}});
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.closest?.('button')&&e.key==='Enter')return;
   if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace'&&S.phase==='ask'&&!busy)act.del();
-  else if(e.key==='Enter'){if(S.phase==='ask')act.ok();else if(S.phase==='roll')act.roll();else if(S.phase==='done')act.next()}});
+  else if(e.key==='Enter'){if(S.phase==='ask')act.ok();else if(S.phase==='roll')act.roll();else if(S.phase==='done'||S.phase==='card')act.next()}});
 $('snd').onclick=()=>{set.snd=!set.snd;save();draw();beep(660)};
 
 $('new').onclick=()=>$('sure').showModal();$('no').onclick=()=>$('sure').close();$('yes').onclick=()=>{$('sure').close();act.home()};
-document.querySelector('.goal').firstChild.data=`${TOTAL}문제를 풀고 `;
 const hot=window.claude?.hot,boot=d=>{if(d?.S){S=d.S;die=d.die||1;if(S.p)shown=[0,1,2].map(i=>S.p[i]?.at??0)}draw()};
 hot?.snapshot?.(()=>({S,die}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
